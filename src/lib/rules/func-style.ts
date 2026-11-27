@@ -77,6 +77,9 @@ export default {
             }
             break
           }
+          default: {
+            break
+          }
         }
         grandchild = child
         child = parent

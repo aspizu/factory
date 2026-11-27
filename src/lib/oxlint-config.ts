@@ -29,6 +29,7 @@ let preset: OxlintConfig = {
     "aspizuism/private-prefix": "error",
     "aspizuism/self-explanatory-conditions": "error",
     complexity: "error",
+    "import/consistent-type-specifier-style": "error",
     "import/no-unassigned-import": ["error", {allow: ["**/*.css"]}],
     "max-depth": "error",
     "max-lines": ["error", {max: 200, skipBlankLines: true, skipComments: true}],
@@ -40,6 +41,16 @@ let preset: OxlintConfig = {
     "preserve-caught-error": ["error", {requireCatchParameter: true}],
     "typescript/consistent-type-imports": "error",
     "typescript/no-deprecated": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        allowDefaultCaseForExhaustiveSwitch: true,
+        considerDefaultExhaustiveForUnions: true,
+      },
+    ],
   },
 }
 

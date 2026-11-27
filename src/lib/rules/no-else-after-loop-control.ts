@@ -41,7 +41,7 @@ export default {
       IfStatement(node) {
         if (!node.alternate || !_endsWithLoopControl(node.consequent, node)) return
         context.report({
-          node: context.sourceCode.getTokenAfter(node.consequent)!,
+          node: context.sourceCode.getTokenAfter(node.consequent) ?? node.alternate,
           message: "Remove the redundant else after break or continue.",
         })
       },
