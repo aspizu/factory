@@ -1,0 +1,4 @@
+function read() {}
+read()
+
+export {}

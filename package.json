@@ -1,0 +1,48 @@
+{
+  "name": "@aspizu/factory",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "license": "MIT",
+  "files": [
+    "lib/",
+    "merge.{js,js.map,d.ts}",
+    "oxfmt-config.{js,js.map,d.ts}",
+    "oxlint-config.{js,js.map,d.ts}",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./*": "./*"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "lint": "oxlint",
+    "typecheck": "tsc",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "build": "rm -rf lib && tsc -p tsconfig.build.json && node esbuild.config.ts",
+    "prepack": "npm run build"
+  },
+  "peerDependenciesMeta": {
+    "oxfmt": {
+      "optional": true
+    }
+  },
+  "peerDependencies": {
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2008"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "^1.95.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "esbuild": "^0.28.2",
+    "lefthook": "^2.2.3",
+    "oxfmt": "^0.80.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
