@@ -1,6 +1,3 @@
-import preset from "../../src/oxlint-config.ts"
-import {testRule} from "../rule-tester.ts"
-
 testRule(
   "no-reflect-access",
   {
@@ -13,3 +10,6 @@ testRule(
   },
   {...preset.env, builtin: false},
 )
+
+import preset from "../../src/oxlint-config.ts"
+import {testRule} from "../rule-tester.ts"

@@ -1,5 +1,3 @@
-import {testRule} from "../rule-tester.ts"
-
 let message = "Remove the redundant else after break or continue."
 
 testRule("no-else-after-loop-control", {
@@ -9,3 +7,5 @@ testRule("no-else-after-loop-control", {
     {line: 7, message},
   ],
 })
+
+import {testRule} from "../rule-tester.ts"

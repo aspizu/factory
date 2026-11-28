@@ -1,5 +1,3 @@
-import type {ESTree, Rule, SourceCode} from "@oxlint/plugins"
-
 function _isDirectEval(node: ESTree.CallExpression): boolean {
   if (node.optional) return false
   let callee = node.callee
@@ -159,3 +157,5 @@ export default {
     }
   },
 } satisfies Rule
+
+import type {ESTree, Rule, SourceCode} from "@oxlint/plugins"

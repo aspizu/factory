@@ -1,7 +1,3 @@
-import type {OxlintConfig} from "oxlint"
-
-import {mergeIgnorePatterns, mergeJsPlugins, mergeUnique} from "./oxc-merge.ts"
-
 let preset: OxlintConfig = {
   categories: {
     correctness: "error",
@@ -21,6 +17,7 @@ let preset: OxlintConfig = {
   rules: {
     "aspizuism/block-style": "error",
     "aspizuism/func-style": "error",
+    "aspizuism/imports-at-end": "error",
     "aspizuism/no-comments": "error",
     "aspizuism/no-conditional-empty-object-spread": "error",
     "aspizuism/no-const": "error",
@@ -72,3 +69,7 @@ export function defineConfig(overrides: OxlintConfig = {}): OxlintConfig {
     rules: {...preset.rules, ...overrides.rules},
   }
 }
+
+import type {OxlintConfig} from "oxlint"
+
+import {mergeIgnorePatterns, mergeJsPlugins, mergeUnique} from "./oxc-merge.ts"

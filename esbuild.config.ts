@@ -1,7 +1,3 @@
-import {globSync} from "node:fs"
-
-import {build} from "esbuild"
-
 await build({
   entryPoints: globSync("src/**/*.ts", {exclude: ["**/*.d.ts"]}),
   outbase: "src",
@@ -14,3 +10,7 @@ await build({
   sourcesContent: false,
   packages: "external",
 })
+
+import {globSync} from "node:fs"
+
+import {build} from "esbuild"

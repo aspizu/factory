@@ -1,5 +1,3 @@
-import type {ESTree, Rule} from "@oxlint/plugins"
-
 function _allowsNoBlock(node: ESTree.Statement): boolean {
   switch (node.type) {
     case "ReturnStatement": {
@@ -71,3 +69,5 @@ export default {
     }
   },
 } satisfies Rule
+
+import type {ESTree, Rule} from "@oxlint/plugins"

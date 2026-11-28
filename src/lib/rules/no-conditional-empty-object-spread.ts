@@ -1,5 +1,3 @@
-import type {ESTree, Rule} from "@oxlint/plugins"
-
 function _unwrapExpression(node: ESTree.Expression): ESTree.Expression {
   while (
     node.type === "ParenthesizedExpression" ||
@@ -37,3 +35,5 @@ export default {
     }
   },
 } satisfies Rule
+
+import type {ESTree, Rule} from "@oxlint/plugins"

@@ -1,5 +1,3 @@
-import type {ExternalPluginEntry} from "oxlint"
-
 export function mergeUnique<T>(
   defaults: readonly T[] = [],
   overrides: readonly T[] = [],
@@ -30,3 +28,5 @@ export function mergeJsPlugins(
   }
   return [...plugins.values()]
 }
+
+import type {ExternalPluginEntry} from "oxlint"

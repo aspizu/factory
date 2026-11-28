@@ -1,5 +1,3 @@
-import type {Rule} from "@oxlint/plugins"
-
 let noReflectAccess: Rule = {
   createOnce(context) {
     return {
@@ -28,3 +26,5 @@ let noReflectAccess: Rule = {
 }
 
 export default noReflectAccess
+
+import type {Rule} from "@oxlint/plugins"

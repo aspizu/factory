@@ -1,11 +1,3 @@
-import {globSync, readFileSync} from "node:fs"
-import {fileURLToPath} from "node:url"
-
-import {RuleTester} from "oxlint/plugins-dev"
-import {describe, it} from "vitest"
-
-import plugin from "../src/lib/rules/index.ts"
-
 RuleTester.describe = describe
 RuleTester.it = it
 
@@ -40,3 +32,11 @@ export function testRule(
     }),
   })
 }
+
+import {globSync, readFileSync} from "node:fs"
+import {fileURLToPath} from "node:url"
+
+import {RuleTester} from "oxlint/plugins-dev"
+import {describe, it} from "vitest"
+
+import plugin from "../src/lib/rules/index.ts"

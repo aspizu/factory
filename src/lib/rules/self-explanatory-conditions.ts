@@ -1,5 +1,3 @@
-import type {ESTree, Rule} from "@oxlint/plugins"
-
 export default {
   createOnce(context) {
     function _reportIfInCondition(regex: ESTree.Node) {
@@ -35,3 +33,5 @@ export default {
     }
   },
 } satisfies Rule
+
+import type {ESTree, Rule} from "@oxlint/plugins"

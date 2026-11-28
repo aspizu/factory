@@ -1,7 +1,3 @@
-import type {OxfmtConfig} from "oxfmt"
-
-import {mergeIgnorePatterns} from "./oxc-merge.ts"
-
 let preset: OxfmtConfig = {
   bracketSpacing: false,
   endOfLine: "lf",
@@ -25,3 +21,7 @@ export function defineConfig(overrides: OxfmtConfig = {}): OxfmtConfig {
     ),
   }
 }
+
+import type {OxfmtConfig} from "oxfmt"
+
+import {mergeIgnorePatterns} from "./oxc-merge.ts"

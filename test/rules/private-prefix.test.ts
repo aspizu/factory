@@ -1,5 +1,3 @@
-import {testRule} from "../rule-tester.ts"
-
 testRule("private-prefix", {
   "private-function.ts": "Private function should start with an underscore.",
   "aliased-export.ts": "Exported function should not start with an underscore.",
@@ -15,3 +13,5 @@ testRule("private-prefix", {
   "private-parameter-property.ts": "Private property should start with an underscore.",
   "computed-public-method.ts": "Public method should not start with an underscore.",
 })
+
+import {testRule} from "../rule-tester.ts"

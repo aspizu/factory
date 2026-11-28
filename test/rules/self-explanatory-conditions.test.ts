@@ -1,5 +1,3 @@
-import {testRule} from "../rule-tester.ts"
-
 let message = "Give the result of this regex check an explanatory variable name."
 
 testRule("self-explanatory-conditions", {
@@ -7,3 +5,5 @@ testRule("self-explanatory-conditions", {
   "regexp-in-ternary.ts": message,
   "regexp-constructor.ts": message,
 })
+
+import {testRule} from "../rule-tester.ts"

@@ -1,5 +1,3 @@
-import type {ESTree, Rule, Scope, SourceCode, Variable} from "@oxlint/plugins"
-
 function _getConstantInitializer(variable: Variable | undefined) {
   if (variable?.defs.length !== 1) return null
   let definition = variable.defs[0]
@@ -147,3 +145,5 @@ export default {
     }
   },
 } satisfies Rule
+
+import type {ESTree, Rule, Scope, SourceCode, Variable} from "@oxlint/plugins"

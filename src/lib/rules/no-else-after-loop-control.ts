@@ -1,5 +1,3 @@
-import type {ESTree, Rule} from "@oxlint/plugins"
-
 function _endsWithLoopControl(
   node: ESTree.Statement,
   ifStatement: ESTree.IfStatement,
@@ -48,3 +46,5 @@ export default {
     }
   },
 } satisfies Rule
+
+import type {ESTree, Rule} from "@oxlint/plugins"

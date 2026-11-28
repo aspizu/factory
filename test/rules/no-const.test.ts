@@ -1,5 +1,3 @@
-import {testRule} from "../rule-tester.ts"
-
 let message = "Use let for variable declarations."
 
 testRule("no-const", {
@@ -9,3 +7,5 @@ testRule("no-const", {
     {message, line: 3},
   ],
 })
+
+import {testRule} from "../rule-tester.ts"

@@ -1,5 +1,3 @@
-import {testRule} from "../rule-tester.ts"
-
 let message = "Comments are not allowed."
 
 testRule("no-comments", {
@@ -8,3 +6,5 @@ testRule("no-comments", {
     {message, line: 2},
   ],
 })
+
+import {testRule} from "../rule-tester.ts"

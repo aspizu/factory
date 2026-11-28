@@ -1,5 +1,3 @@
-import type {Rule} from "@oxlint/plugins"
-
 let noConst: Rule = {
   createOnce(context) {
     return {
@@ -12,3 +10,5 @@ let noConst: Rule = {
 }
 
 export default noConst
+
+import type {Rule} from "@oxlint/plugins"

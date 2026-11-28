@@ -1,5 +1,3 @@
-import type {Rule} from "@oxlint/plugins"
-
 let noComments: Rule = {
   createOnce(context) {
     return {
@@ -35,3 +33,5 @@ let noComments: Rule = {
 }
 
 export default noComments
+
+import type {Rule} from "@oxlint/plugins"
