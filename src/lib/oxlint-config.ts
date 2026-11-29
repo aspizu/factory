@@ -26,6 +26,7 @@ let preset: OxlintConfig = {
   rules: {
     "aspizuism/block-style": "error",
     "aspizuism/clean-conditions": "error",
+    "aspizuism/clean-ternary": "error",
     "aspizuism/func-style": "error",
     "aspizuism/imports-at-end": "error",
     "aspizuism/no-comments": "error",
