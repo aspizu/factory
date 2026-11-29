@@ -1,3 +1,12 @@
+let nkzwRules = Object.fromEntries(
+  Object.entries(nkzwConfig.rules ?? {}).filter(
+    ([name]) =>
+      (name.startsWith("quality/") || name.startsWith("@nkzw/")) &&
+      name !== "@nkzw/no-instanceof" &&
+      name !== "@nkzw/require-use-effect-arguments",
+  ),
+)
+
 let preset: OxlintConfig = {
   categories: {
     correctness: "error",
@@ -9,7 +18,14 @@ let preset: OxlintConfig = {
     node: true,
   },
   ignorePatterns: [".pnpm-store/", "dist/", "node_modules/"],
-  jsPlugins: [{name: "aspizuism", specifier: "@aspizu/factory/lib/rules/index.js"}],
+  jsPlugins: [
+    {name: "aspizuism", specifier: "@aspizu/factory/lib/rules/index.js"},
+    ...(nkzwConfig.jsPlugins ?? []).filter(
+      (plugin) =>
+        typeof plugin !== "string" &&
+        (plugin.name === "quality" || plugin.name === "@nkzw"),
+    ),
+  ],
   options: {
     typeAware: true,
   },
@@ -19,13 +35,12 @@ let preset: OxlintConfig = {
     "aspizuism/func-style": "error",
     "aspizuism/imports-at-end": "error",
     "aspizuism/no-comments": "error",
-    "aspizuism/no-conditional-empty-object-spread": "error",
     "aspizuism/no-const": "error",
     "aspizuism/no-else-after-loop-control": "error",
-    "aspizuism/no-reflect-access": "error",
     "aspizuism/private-prefix": "error",
     "aspizuism/self-explanatory-conditions": "error",
     complexity: "error",
+    "eslint/preserve-caught-error": ["error", {requireCatchParameter: true}],
     "import/consistent-type-specifier-style": "error",
     "import/no-unassigned-import": ["error", {allow: ["**/*.css"]}],
     "max-depth": "error",
@@ -33,14 +48,14 @@ let preset: OxlintConfig = {
     "no-else-return": ["error", {allowElseIf: false}],
     "no-empty": "error",
     "no-nested-ternary": "error",
-    "no-undefined": "error",
     "no-underscore-dangle": "off",
-    "preserve-caught-error": ["error", {requireCatchParameter: true}],
+    ...nkzwRules,
     "typescript/consistent-type-imports": "error",
     "typescript/no-deprecated": "error",
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
     "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-type-assertion": "error",
     "typescript/switch-exhaustiveness-check": [
       "error",
       {
@@ -70,6 +85,7 @@ export function defineConfig(overrides: OxlintConfig = {}): OxlintConfig {
   }
 }
 
+import nkzwConfig from "@nkzw/oxlint-config"
 import type {OxlintConfig} from "oxlint"
 
 import {mergeIgnorePatterns, mergeJsPlugins, mergeUnique} from "./oxc-merge.ts"
