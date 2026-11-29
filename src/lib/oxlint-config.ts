@@ -1,17 +1,12 @@
-let nkzwRules = Object.fromEntries(
-  Object.entries(nkzwConfig.rules ?? {}).filter(
-    ([name]) =>
-      (name.startsWith("quality/") || name.startsWith("@nkzw/")) &&
-      name !== "@nkzw/no-instanceof" &&
-      name !== "@nkzw/require-use-effect-arguments",
+let qualityRules = Object.fromEntries(
+  Object.entries(nkzwConfig.rules ?? {}).filter(([name]) =>
+    name.startsWith("quality/"),
   ),
 )
 
 let preset: OxlintConfig = {
   categories: {
     correctness: "error",
-    perf: "warn",
-    suspicious: "warn",
   },
   env: {
     browser: true,
@@ -21,9 +16,7 @@ let preset: OxlintConfig = {
   jsPlugins: [
     {name: "aspizuism", specifier: "@aspizu/factory/lib/rules/index.js"},
     ...(nkzwConfig.jsPlugins ?? []).filter(
-      (plugin) =>
-        typeof plugin !== "string" &&
-        (plugin.name === "quality" || plugin.name === "@nkzw"),
+      (plugin) => typeof plugin !== "string" && plugin.name === "quality",
     ),
   ],
   options: {
@@ -44,12 +37,12 @@ let preset: OxlintConfig = {
     "import/consistent-type-specifier-style": "error",
     "import/no-unassigned-import": ["error", {allow: ["**/*.css"]}],
     "max-depth": "error",
-    "max-lines": ["error", {max: 200, skipBlankLines: true, skipComments: true}],
+    "max-lines": ["error", {max: 256, skipBlankLines: true, skipComments: true}],
     "no-else-return": ["error", {allowElseIf: false}],
     "no-empty": "error",
     "no-nested-ternary": "error",
     "no-underscore-dangle": "off",
-    ...nkzwRules,
+    ...qualityRules,
     "typescript/consistent-type-imports": "error",
     "typescript/no-deprecated": "error",
     "typescript/no-explicit-any": "error",
@@ -58,10 +51,7 @@ let preset: OxlintConfig = {
     "typescript/no-unsafe-type-assertion": "error",
     "typescript/switch-exhaustiveness-check": [
       "error",
-      {
-        allowDefaultCaseForExhaustiveSwitch: true,
-        considerDefaultExhaustiveForUnions: true,
-      },
+      {considerDefaultExhaustiveForUnions: true},
     ],
   },
 }

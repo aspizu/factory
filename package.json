@@ -19,7 +19,7 @@
     "test": "vitest run",
     "lint": "oxlint",
     "typecheck": "tsc",
-    "format": "oxfmt --write",
+    "format": "oxfmt",
     "format:check": "oxfmt --check",
     "build": "rm -rf lib && tsc -p tsconfig.build.json && node esbuild.config.ts",
     "prepack": "npm run build"
