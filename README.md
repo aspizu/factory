@@ -1,14 +1,14 @@
-# Factory
-
 <p align="center">
 Programs must be written (by agents) for people to read, and only incidentally for machines to execute.
 </p>
 
+---
+
 `@aspizu/factory` is a preset for vibe-coding TypeScript projects. It borrows anti-slop
-rules from `@nkzw/oxlint-config` and adds my own rules, the aspizuisms, to guide agents to
+rules from `@nkzw/oxlint-config` and adds my own rules, aspizuisms, to guide agents to
 write TypeScript that's beautiful to look at.
 
-## Installation
+### Installation
 
 ```text
 Set up Factory (https://github.com/aspizu/factory) in this TypeScript project.
