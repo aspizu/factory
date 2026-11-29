@@ -25,6 +25,7 @@ let preset: OxlintConfig = {
   plugins: ["typescript", "unicorn", "oxc", "import"],
   rules: {
     "aspizuism/block-style": "error",
+    "aspizuism/clean-conditions": "error",
     "aspizuism/func-style": "error",
     "aspizuism/imports-at-end": "error",
     "aspizuism/no-comments": "error",

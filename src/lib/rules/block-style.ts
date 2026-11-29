@@ -2,11 +2,9 @@ function _allowsNoBlock(node: ESTree.Statement): boolean {
   switch (node.type) {
     case "ReturnStatement": {
       let {argument} = node
-      return (
-        argument === null ||
-        (argument.type === "Literal" &&
-          (argument.value === null || typeof argument.value === "boolean"))
-      )
+      if (argument === null) return true
+      if (argument.type !== "Literal") return false
+      return argument.value === null || typeof argument.value === "boolean"
     }
 
     case "BreakStatement":

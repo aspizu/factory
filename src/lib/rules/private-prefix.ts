@@ -1,38 +1,39 @@
 function _getConstantInitializer(variable: Variable | undefined) {
   if (variable?.defs.length !== 1) return null
-  let definition = variable.defs[0]
-  if (
-    definition.node.type !== "VariableDeclarator" ||
-    definition.node.id.type !== "Identifier" ||
-    definition.parent?.type !== "VariableDeclaration" ||
-    definition.parent.kind !== "const" ||
-    definition.node.init === null ||
-    variable.references.some((reference) => reference.isWrite() && !reference.init)
-  )
+  let {node, parent} = variable.defs[0]
+  if (node.type !== "VariableDeclarator" || node.id.type !== "Identifier") return null
+  if (parent?.type !== "VariableDeclaration" || parent.kind !== "const") return null
+  if (node.init === null) return null
+  if (variable.references.some((reference) => reference.isWrite() && !reference.init))
     return null
-  return definition.node.init
+  return node.init
 }
 
 function _resolveKey(node: ESTree.Node, sourceCode: SourceCode): ESTree.Node | null {
   let seen = new Set<ESTree.Node>()
   while (!seen.has(node)) {
     seen.add(node)
-    if (
-      node.type === "TSAsExpression" ||
-      node.type === "TSSatisfiesExpression" ||
-      node.type === "TSTypeAssertion" ||
-      node.type === "TSNonNullExpression" ||
-      node.type === "ParenthesizedExpression"
-    ) {
-      node = node.expression
-      continue
+    switch (node.type) {
+      case "TSAsExpression":
+      case "TSSatisfiesExpression":
+      case "TSTypeAssertion":
+      case "TSNonNullExpression":
+      case "ParenthesizedExpression": {
+        node = node.expression
+        break
+      }
+      case "Identifier": {
+        let scope: Scope | null = sourceCode.getScope(node)
+        while (scope && !scope.set.has(node.name)) scope = scope.upper
+        let initializer = _getConstantInitializer(scope?.set.get(node.name))
+        if (initializer === null) return null
+        node = initializer
+        break
+      }
+      default: {
+        return node
+      }
     }
-    if (node.type !== "Identifier") break
-    let scope: Scope | null = sourceCode.getScope(node)
-    while (scope && !scope.set.has(node.name)) scope = scope.upper
-    let initializer = _getConstantInitializer(scope?.set.get(node.name))
-    if (initializer === null) return null
-    node = initializer
   }
   return node
 }
@@ -52,6 +53,35 @@ function _getMemberName(key: ESTree.Node, computed: boolean, sourceCode: SourceC
   return null
 }
 
+function _isExportReference(parent: ESTree.Node): boolean {
+  for (;;) {
+    switch (parent.type) {
+      case "TSAsExpression":
+      case "TSSatisfiesExpression":
+      case "TSTypeAssertion":
+      case "TSNonNullExpression":
+      case "TSInstantiationExpression":
+      case "ParenthesizedExpression": {
+        parent = parent.parent
+        break
+      }
+      case "ExportSpecifier": {
+        if (parent.exportKind === "type") return false
+        let declaration = parent.parent
+        if (declaration.type !== "ExportNamedDeclaration") return false
+        return declaration.exportKind !== "type" && declaration.source === null
+      }
+      case "ExportDefaultDeclaration":
+      case "TSExportAssignment": {
+        return true
+      }
+      default: {
+        return false
+      }
+    }
+  }
+}
+
 export default {
   createOnce(context) {
     return {
@@ -61,38 +91,22 @@ export default {
         let variable = context.sourceCode
           .getDeclaredVariables(node)
           .find((candidate) => candidate.identifiers.includes(id))
-        if (
-          node.type === "TSDeclareFunction" &&
-          variable?.defs.some(
+        if (node.type === "TSDeclareFunction") {
+          let hasImplementation = variable?.defs.some(
             (definition) => definition.node.type === "FunctionDeclaration",
           )
-        )
-          return
+          if (hasImplementation) return
+        }
+        let {type: parentType} = node.parent
         let isExported =
-          node.parent.type === "ExportNamedDeclaration" ||
-          node.parent.type === "ExportDefaultDeclaration" ||
-          variable?.references.some((reference) => {
-            let parent = reference.identifier.parent
-            while (
-              parent.type === "TSAsExpression" ||
-              parent.type === "TSSatisfiesExpression" ||
-              parent.type === "TSTypeAssertion" ||
-              parent.type === "TSNonNullExpression" ||
-              parent.type === "TSInstantiationExpression" ||
-              parent.type === "ParenthesizedExpression"
-            ) {
-              parent = parent.parent
-            }
-            return (
-              (parent.type === "ExportSpecifier" &&
-                parent.exportKind !== "type" &&
-                parent.parent.type === "ExportNamedDeclaration" &&
-                parent.parent.exportKind !== "type" &&
-                parent.parent.source === null) ||
-              parent.type === "ExportDefaultDeclaration" ||
-              parent.type === "TSExportAssignment"
-            )
-          })
+          parentType === "ExportNamedDeclaration" ||
+          parentType === "ExportDefaultDeclaration"
+        if (!isExported) {
+          isExported =
+            variable?.references.some((reference) =>
+              _isExportReference(reference.identifier.parent),
+            ) ?? false
+        }
         if (isExported) {
           if (!node.id.name.startsWith("_")) return
           context.report({

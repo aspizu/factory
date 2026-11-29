@@ -36,22 +36,28 @@ let importsAtEnd: Rule = {
 }
 
 function _isImportDeclaration(statement: ESTree.Program["body"][number]) {
+  if (statement.type === "ExportNamedDeclaration") {
+    return statement.declaration?.type === "TSImportEqualsDeclaration"
+  }
   return (
     statement.type === "ImportDeclaration" ||
-    statement.type === "TSImportEqualsDeclaration" ||
-    (statement.type === "ExportNamedDeclaration" &&
-      statement.declaration?.type === "TSImportEqualsDeclaration")
+    statement.type === "TSImportEqualsDeclaration"
   )
 }
 
 function _isExportDeclaration(statement: ESTree.Program["body"][number]) {
-  return (
-    statement.type === "ExportNamedDeclaration" ||
-    statement.type === "ExportDefaultDeclaration" ||
-    statement.type === "ExportAllDeclaration" ||
-    statement.type === "TSExportAssignment" ||
-    statement.type === "TSNamespaceExportDeclaration"
-  )
+  switch (statement.type) {
+    case "ExportNamedDeclaration":
+    case "ExportDefaultDeclaration":
+    case "ExportAllDeclaration":
+    case "TSExportAssignment":
+    case "TSNamespaceExportDeclaration": {
+      return true
+    }
+    default: {
+      return false
+    }
+  }
 }
 
 export default importsAtEnd

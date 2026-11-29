@@ -9,11 +9,9 @@ function _endsWithLoopControl(
     }
 
     case "IfStatement": {
-      return (
-        node.alternate !== null &&
-        _endsWithLoopControl(node.consequent, ifStatement) &&
-        _endsWithLoopControl(node.alternate, ifStatement)
-      )
+      if (node.alternate === null) return false
+      if (!_endsWithLoopControl(node.consequent, ifStatement)) return false
+      return _endsWithLoopControl(node.alternate, ifStatement)
     }
 
     case "BreakStatement": {

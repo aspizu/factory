@@ -1,6 +1,7 @@
 let plugin: Plugin = {
   rules: {
     "block-style": blockStyle,
+    "clean-conditions": cleanConditions,
     "func-style": funcStyle,
     "imports-at-end": importsAtEnd,
     "no-comments": noComments,
@@ -16,6 +17,7 @@ export default plugin
 import type {Plugin} from "@oxlint/plugins"
 
 import blockStyle from "./block-style.ts"
+import cleanConditions from "./clean-conditions.ts"
 import funcStyle from "./func-style.ts"
 import importsAtEnd from "./imports-at-end.ts"
 import noComments from "./no-comments.ts"
