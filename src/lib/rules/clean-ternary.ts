@@ -1,7 +1,7 @@
 export default {
   createOnce(context) {
     return {
-      ConditionalExpression(node) {
+      ConditionalExpression(node: ESTree.ConditionalExpression) {
         let {start, end} = node.loc
         let lineCount = end.line - start.line + 1
         if (lineCount <= 3) return
@@ -15,4 +15,4 @@ export default {
   },
 } satisfies Rule
 
-import type {Rule} from "@oxlint/plugins"
+import type {ESTree, Rule} from "@oxlint/plugins"
