@@ -2,13 +2,16 @@
   "name": "@aspizu/factory",
   "version": "1.0.0",
   "type": "module",
-  "description": "",
+  "description": "Programs must be written (by agents) for people to read, and only incidentally for machines to execute.",
   "license": "MIT",
+  "author": {
+    "name": "aspizu",
+    "url": "https://aspiz.uk/",
+    "email": "hi@aspiz.uk"
+  },
   "files": [
     "lib/",
-    "merge.{js,js.map,d.ts}",
-    "oxfmt-config.{js,js.map,d.ts}",
-    "oxlint-config.{js,js.map,d.ts}",
+    "*.{js,js.map,d.ts}",
     "README.md",
     "LICENSE"
   ],
@@ -21,7 +24,7 @@
     "typecheck": "tsc",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "build": "rm -rf lib && tsc -p tsconfig.build.json && node esbuild.config.ts",
+    "build": "rm -rf lib *.js *.js.map *.d.ts && tsc -p tsconfig.build.json && node esbuild.config.ts",
     "prepack": "npm run build"
   },
   "peerDependenciesMeta": {
