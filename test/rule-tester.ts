@@ -1,9 +1,14 @@
 RuleTester.describe = describe
 RuleTester.it = it
 
+type Expected =
+  | string
+  | RuleTester.Error[]
+  | Pick<RuleTester.InvalidTestCase, "errors" | "options">
+
 export function testRule(
   ruleName: string,
-  invalid: Record<string, string | RuleTester.Error[]>,
+  invalid: Record<string, Expected>,
   env: RuleTester.Envs = {builtin: true},
 ) {
   let ruleTester = new RuleTester({
@@ -16,7 +21,7 @@ export function testRule(
     return {name, filename: fileURLToPath(url), code: readFileSync(url, "utf8")}
   }
 
-  for (let filename of globSync("*.ts", {cwd: new URL("invalid/", cwd)})) {
+  for (let filename of globSync("*.{ts,tsx}", {cwd: new URL("invalid/", cwd)})) {
     if (!Object.hasOwn(invalid, filename)) {
       throw new Error(
         `Missing expected diagnostics for ${ruleName}/invalid/${filename}`,
@@ -25,10 +30,11 @@ export function testRule(
   }
 
   ruleTester.run(ruleName, plugin.rules[ruleName], {
-    valid: globSync("valid/*.ts", {cwd}).toSorted().map(_fixture),
+    valid: globSync("valid/*.{ts,tsx}", {cwd}).toSorted().map(_fixture),
     invalid: Object.entries(invalid).map(([filename, expected]) => {
-      let errors = typeof expected === "string" ? [{message: expected}] : expected
-      return Object.assign(_fixture(`invalid/${filename}`), {errors})
+      let test = typeof expected === "string" ? [expected] : expected
+      let config = Array.isArray(test) ? {errors: test} : test
+      return {..._fixture(`invalid/${filename}`), ...config}
     }),
   })
 }
