@@ -14,6 +14,10 @@ function _hasWhitespace(node: ESTree.Node): boolean {
     return _hasWhitespace(node.consequent) || _hasWhitespace(node.alternate)
   }
 
+  if (node.type === "BinaryExpression" && node.operator === "+") {
+    return _hasWhitespace(node.left) || _hasWhitespace(node.right)
+  }
+
   if (node.type === "LogicalExpression") {
     if (node.operator !== "&&" && _hasWhitespace(node.left)) return true
     return _hasWhitespace(node.right)

@@ -15,10 +15,12 @@ testRule("one-class-per-argument", {
     {line: 8, message},
     {line: 9, message},
     {line: 10, message},
-    {line: 12, message: classNameMessage},
+    {line: 11, message},
     {line: 13, message: classNameMessage},
     {line: 14, message: classNameMessage},
     {line: 15, message: classNameMessage},
+    {line: 16, message: classNameMessage},
+    {line: 17, message: classNameMessage},
   ],
   "custom-class-name.tsx": {
     options: ["clsx"],
