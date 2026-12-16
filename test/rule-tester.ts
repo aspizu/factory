@@ -14,14 +14,14 @@ export function testRule(
   let ruleTester = new RuleTester({
     languageOptions: {env, parserOptions: {lang: "ts"}},
   })
-  let cwd = new URL(`./fixtures/${ruleName}/`, import.meta.url)
+  let cwd = join(import.meta.dirname, "fixtures", ruleName)
 
   function _fixture(name: string) {
-    let url = new URL(name, cwd)
-    return {name, filename: fileURLToPath(url), code: readFileSync(url, "utf8")}
+    let filename = join(cwd, name)
+    return {name, filename, code: readFileSync(filename, "utf8")}
   }
 
-  for (let filename of globSync("*.{ts,tsx}", {cwd: new URL("invalid/", cwd)})) {
+  for (let filename of globSync("*.{ts,tsx}", {cwd: join(cwd, "invalid")})) {
     if (!Object.hasOwn(invalid, filename)) {
       throw new Error(
         `Missing expected diagnostics for ${ruleName}/invalid/${filename}`,
@@ -40,7 +40,7 @@ export function testRule(
 }
 
 import {globSync, readFileSync} from "node:fs"
-import {fileURLToPath} from "node:url"
+import {join} from "node:path"
 
 import {RuleTester} from "oxlint/plugins-dev"
 import {describe, it} from "vitest"

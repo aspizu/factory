@@ -33,6 +33,7 @@ let preset: OxlintConfig = {
     "aspizuism/no-const": "error",
     "aspizuism/no-else-after-loop-control": "error",
     "aspizuism/one-class-per-argument": "error",
+    "aspizuism/prefer-url-parse": "error",
     "aspizuism/private-prefix": "error",
     "aspizuism/self-explanatory-conditions": "error",
     complexity: "error",

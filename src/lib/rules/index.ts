@@ -9,6 +9,7 @@ let plugin: Plugin = {
     "no-const": noConst,
     "no-else-after-loop-control": noElseAfterLoopControl,
     "one-class-per-argument": oneClassPerArgument,
+    "prefer-url-parse": preferUrlParse,
     "private-prefix": privatePrefix,
     "self-explanatory-conditions": selfExplanatoryConditions,
   },
@@ -27,5 +28,6 @@ import noComments from "./no-comments.ts"
 import noConst from "./no-const.ts"
 import noElseAfterLoopControl from "./no-else-after-loop-control.ts"
 import oneClassPerArgument from "./one-class-per-argument.ts"
+import preferUrlParse from "./prefer-url-parse.ts"
 import privatePrefix from "./private-prefix.ts"
 import selfExplanatoryConditions from "./self-explanatory-conditions.ts"
