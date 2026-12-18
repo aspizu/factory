@@ -21,7 +21,7 @@ export function testRule(
     return {name, filename, code: readFileSync(filename, "utf8")}
   }
 
-  for (let filename of globSync("*.{ts,tsx}", {cwd: join(cwd, "invalid")})) {
+  for (let filename of globSync("*.{ts,tsx,astro}", {cwd: join(cwd, "invalid")})) {
     if (!Object.hasOwn(invalid, filename)) {
       throw new Error(
         `Missing expected diagnostics for ${ruleName}/invalid/${filename}`,
@@ -30,7 +30,7 @@ export function testRule(
   }
 
   ruleTester.run(ruleName, plugin.rules[ruleName], {
-    valid: globSync("valid/*.{ts,tsx}", {cwd}).toSorted().map(_fixture),
+    valid: globSync("valid/*.{ts,tsx,astro}", {cwd}).toSorted().map(_fixture),
     invalid: Object.entries(invalid).map(([filename, expected]) => {
       let test = typeof expected === "string" ? [expected] : expected
       let config = Array.isArray(test) ? {errors: test} : test
