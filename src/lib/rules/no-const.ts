@@ -3,10 +3,10 @@ function _isAstroPrerenderExport(node: ESTree.VariableDeclaration, filename: str
   let parent = node.parent
   if (parent.type !== "ExportNamedDeclaration") return false
   if (parent.parent.type !== "Program") return false
-  if (node.declarations.length !== 1) return false
-  let [{id, init}] = node.declarations
-  if (id.type !== "Identifier" || id.name !== "prerender") return false
-  return init?.type === "Literal" && typeof init.value === "boolean"
+  return node.declarations.some(({id, init}) => {
+    if (id.type !== "Identifier" || id.name !== "prerender") return false
+    return init?.type === "Literal" && typeof init.value === "boolean"
+  })
 }
 
 let noConst: Rule = {

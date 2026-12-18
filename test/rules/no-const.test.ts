@@ -8,6 +8,8 @@ let astroErrors = [
 ]
 
 testRule("no-const", {
+  "multiple-let.astro": astroErrors,
+  "multiple-var.astro": astroErrors,
   "let.astro": astroErrors,
   "var.astro": astroErrors,
   "const-declarations.ts": [
