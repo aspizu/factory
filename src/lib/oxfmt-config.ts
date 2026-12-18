@@ -1,4 +1,5 @@
 let preset: OxfmtConfig = {
+  astro: true,
   bracketSpacing: false,
   endOfLine: "lf",
   ignorePatterns: ["pnpm-lock.yaml", "dist/"],
@@ -6,6 +7,7 @@ let preset: OxfmtConfig = {
   semi: false,
   sortImports: true,
   sortPackageJson: false,
+  sortTailwindcss: {functions: ["cn"]},
   tabWidth: 2,
 }
 

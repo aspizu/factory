@@ -27,8 +27,8 @@ testRule("one-class-per-argument", {
     errors: ["Use clsx() for className and pass each class as a separate argument."],
   },
   "whitespace.ts": [
-    {line: 4, column: 10, message},
-    {line: 4, column: 24, message},
+    {line: 3, column: 10, message},
+    {line: 3, column: 24, message},
     {line: 5, column: 3, message},
     {line: 5, column: 12, message},
     {line: 6, message},
