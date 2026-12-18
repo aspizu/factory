@@ -1,5 +1,7 @@
 <p align="center">
-Programs must be written (by agents) for people to read, and only incidentally for machines to execute.
+<img src="docs/assets/logo.png" width="36" height="36" />
+<br/>
+<i>Programs must be written (by agents) for people to read, and only incidentally for machines to execute.</i>
 </p>
 
 ---
