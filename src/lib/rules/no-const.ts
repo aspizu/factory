@@ -1,4 +1,4 @@
-function _isAstroDeclarative(node: ESTree.VariableDeclaration, filename: string) {
+function _isAstroPrerenderExport(node: ESTree.VariableDeclaration, filename: string) {
   if (!filename.endsWith(".astro")) return false
   let parent = node.parent
   if (parent.type !== "ExportNamedDeclaration") return false
@@ -13,7 +13,7 @@ let noConst: Rule = {
   createOnce(context) {
     return {
       VariableDeclaration(node) {
-        if (_isAstroDeclarative(node, context.filename)) {
+        if (_isAstroPrerenderExport(node, context.filename)) {
           if (node.kind !== "let" && node.kind !== "var") return
           context.report({
             node,
