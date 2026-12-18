@@ -1,7 +1,7 @@
 let message = "Use let for variable declarations."
 let astroErrors = [
   {
-    line: 1,
+    line: 2,
     message:
       "Use const for prerender. Astro does not recognize let or var for this export.",
   },
@@ -19,13 +19,13 @@ testRule("no-const", {
     {message, line: 4},
   ],
   "other.astro": [
-    {message, line: 1},
     {message, line: 2},
-    {message, line: 4},
+    {message, line: 3},
+    {message, line: 5},
   ],
   "plain.astro": [
-    {message, line: 1},
     {message, line: 2},
+    {message, line: 3},
   ],
 })
 

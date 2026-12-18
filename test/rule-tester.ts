@@ -18,7 +18,15 @@ export function testRule(
 
   function _fixture(name: string) {
     let filename = join(cwd, name)
-    return {name, filename, code: readFileSync(filename, "utf8")}
+    let code = readFileSync(filename, "utf8")
+    if (filename.endsWith(".astro")) {
+      let frontmatter = /^---(\r?\n[\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(code)
+      if (!frontmatter) {
+        throw new Error(`Missing Astro frontmatter in ${filename}`)
+      }
+      code = frontmatter[1]
+    }
+    return {name, filename, code}
   }
 
   for (let filename of globSync("*.{ts,tsx,astro}", {cwd: join(cwd, "invalid")})) {
